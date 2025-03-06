@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="add">
+    <a class="btn-add" href="{% url 'add_budget' %}">➕ নতুন বাজেট যোগ করুন</a>
+</div>
+
+<div class="chart-container">
+    <canvas id="incomeLineChart"></canvas>
+    <canvas id="incomeDoughnutChart"></canvas>
+</div>
+
+<div class="table-container">
+    <h2 class="page-title">📊 আপনার বাজেট তালিকা</h2>
+
+    <script>
+        const doughnutData = {
+            labels: {{ labels|safe }},
+            datasets: [{
+                label: 'Budget by Category',
+                data: {{ amounts|safe }},
+                backgroundColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#FF9F40'],
+                borderColor: ['#FF6384', '#36A2EB', '#FFCE56', '#4BC0C0', '#FF9F40'],
+                borderWidth: 1
+            }]
+        };
+
+        const doughnutConfig = {
+            type: 'doughnut',
+            data: doughnutData
+        };
+
+        const lineData = {
+            labels: {{ month_labels|safe }},
+            datasets: [{
+                label: 'Budget by Month',
+                data: {{ month_values|safe }},
+                fill: false,
+                borderColor: '#42A5F5',
+                tension: 0.1
+            }]
+        };
+
+        const lineConfig = {
+            type: 'line',
+            data: lineData
+        };
+
+        const ctxDoughnut = document.getElementById('incomeDoughnutChart').getContext('2d');
+        const incomeDoughnutChart = new Chart(ctxDoughnut, doughnutConfig);
+
+        const ctxLine = document.getElementById('incomeLineChart').getContext('2d');
+        const incomeLineChart = new Chart(ctxLine, lineConfig);
+    </script>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ক্যাটাগরি</th>
+                <th>পরিমাণ (৳)</th>
+                <th>মাস</th>
+                <th>মুছুন</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for budget in page_obj %}
+            <tr>
+                <td>{{ budget.category.name }}</td>
+                <td>{{ budget.amount }}</td>
+                <td>{{ budget.month }}</td>
+                <td>
+                    <a class="btn-delete" href="{% url 'delete_budget' budget.id %}">🗑️ Delete</a>
+                    <a class="btn-edit" href="{% url 'edit_budget' budget.id %}">✏️</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4">আপনার কোনো বাজেট নেই!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+   
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            
+            <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">‹ Previous</a>
+        {% endif %}
+    
+        {% for num in page_obj.paginator.page_range %}
+            {% if num == page_obj.number %}
+                <span class="pagination-btn active">{{ num }}</span>
+            {% else %}
+                <a href="?page={{ num }}" class="pagination-btn">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+    
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">Next ›</a>
+            
+        {% endif %}
+    </div>
+    <p class="pagination"><a href="{% url 'dashboard'%}" style="color: blue;">Back to Dashboard</a></p>
+
+</div>
+
+{% endblock %}

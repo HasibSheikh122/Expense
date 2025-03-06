@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="dashboard-container">
+   
+    <div class="insights-box">
+        <h2>📊 আপনার ব্যয়ের ইনসাইট</h2>
+        <p>💰 মোট আয়: {{ insights.total_income }} &#2547;</p>
+        <p>💸 মোট ব্যয়: {{ insights.total_expense }} &#2547;</p>
+        {% if insights.top_category %}
+            <p>🔝 সবচেয়ে বেশি ব্যয় করেছেন: <strong>{{ insights.top_category }}</strong></p>
+        {% endif %}
+        <div class="ai-advice">
+            <span>🧠 AI পরামর্শ: <em>{{ insights.recommendation }}</em></span>
+            <div class="wave wave-1"></div>
+            <div class="wave wave-2"></div>
+            <div class="wave wave-3"></div>
+        </div>
+    </div>
+
+    <h1 style="text-align: center; margin-top: 20px; color: #007bff; font-size: 25px;">📊 Expense Tracker Dashboard</h1>
+
+    <div class="dashboard-grid">
+        <div class="card card-1">
+            <a href="{% url 'category_list' %}">📂 Category List</a>
+        </div>
+        <div class="card card-2">
+            <a href="{% url 'income_dashboard' %}">💰 Total Income (আয়)</a>
+            <p>{{ total_income }} &#2547;</p>
+        </div>
+        <div class="card card-3">
+            <a href="{% url 'expense_dashboard' %}">💸 Total Expense (ব্যয়)</a>
+            <p>{{ total_expense }} &#2547;</p>
+        </div>
+        <div class="card card-4">
+            <a href="{% url 'budget_list'%}">
+            <h2>📉 Budget Used</h2>
+            <p>{{ budget_used }} &#2547;</p>
+            </a>
+        </div>
+        <div class="card card-5">
+            <a href="{% url 'recurring' %}">🔄 Total Recurring Expenses</a>
+            <p>{{ total_recurring_expenses }} &#2547;</p>
+        </div>
+        <div class="card card-6">
+            <a href="{% url 'reminder_list' %}">🔔 Pending Reminders</a>
+            <p>{{ pending_reminders }}</p>
+        </div>
+    </div>
+
+    <h2 style="text-align: center; margin-top: 20px; color: #007bff; font-size: 25px;">🔥 Top Spending Categories</h2>
+    <ul class="category-list">
+        {% for category in top_categories %}
+            <li class="category-item">
+                <span>{{ category.category__name }} - &#2547;{{ category.total }}</span>
+                <div class="wave wave-1"></div>
+                <div class="wave wave-2"></div>
+                <div class="wave wave-3"></div>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

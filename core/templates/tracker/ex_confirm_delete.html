@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="delete-container">
+    <div class="delete-box">
+        <h2>আপনি কি নিশ্চিতভাবে "<span class="category-name">{{ expense.description }}</span>" মুছতে চান?</h2>
+        <p><strong>পরিমাণ:</strong> {{ expense.amount }} {{ expense.currency }}</p>
+        
+        <form method="POST">
+            {% csrf_token %}
+            <div class="button-group">
+                <button type="submit" class="btn-delete1">✅ হ্যাঁ, মুছে ফেলুন</button>
+                <a href="{% url 'expense_dashboard' %}" class="btn-cancel">❌ বাতিল করুন</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

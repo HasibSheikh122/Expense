@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+<h2>✏️ বাজেট সম্পাদনা করুন</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">আপডেট করুন</button>
+</form>
+
+<a href="{% url 'budget_list' %}">🔙 ফিরুন</a>
+</div>
+{% endblock %}

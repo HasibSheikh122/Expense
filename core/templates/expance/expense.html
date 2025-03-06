@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Bar & Pie Chart -->
+<div class="chart-container" style="margin-top: 20PX;" ‍>
+    <canvas id="expenseBarChart"></canvas>
+    <canvas id="expensePieChart"></canvas>
+</div>
+
+<script>
+    const dates = {{ dates|safe }};
+    const amounts = {{ amounts|safe }};
+    const categories = {{ categories|safe }};
+    const categoryAmounts = {{ category_amounts|safe }};
+
+    console.log("Dates:", dates);
+    console.log("Amounts:", amounts);
+    console.log("Categories:", categories);
+    console.log("Category Amounts:", categoryAmounts);
+
+    if (Array.isArray(dates) && Array.isArray(amounts) && Array.isArray(categories) && Array.isArray(categoryAmounts)) {
+        const ctxBar = document.getElementById('expenseBarChart').getContext('2d');
+        const ctxPie = document.getElementById('expensePieChart').getContext('2d');
+
+        // ✅ Expense Bar Chart
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: dates,
+                datasets: [{
+                    label: "Expenses Over Time",
+                    data: amounts,
+                    backgroundColor: [
+                        "#e74c3c", "#f39c12", "#9b59b6", "#2ecc71", 
+                        "#3498db", "#d35400", "#1abc9c", "#34495e"
+                    ],
+                    borderColor: "#2c3e50",
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                animation: {
+                    duration: 1500,
+                    easing: 'easeInOutQuad'
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Date', color: '#333', font: { size: 14, weight: 'bold' } },
+                        ticks: {
+                            color: '#000',
+                            font: { size: 12, weight: 'bold' },
+                            maxRotation: 45,
+                            minRotation: 0,
+                            autoSkip: true
+                        }
+                    },
+                    y: {
+                        title: { display: true, text: 'Amount', color: '#333', font: { size: 14, weight: 'bold' } },
+                        ticks: {
+                            color: '#000',
+                            font: { size: 12, weight: 'bold' }
+                        }
+                    }
+                }
+            }
+        });
+
+        // ✅ Expense Pie Chart (Legend নিচে)
+        new Chart(ctxPie, {
+            type: 'pie',
+            data: {
+                labels: categories,
+                datasets: [{
+                    data: categoryAmounts,
+                    backgroundColor: [
+                        "#FF6384", "#36A2EB", "#FFCE56", "#4CAF50", "#9966FF", "#C0392B", "#8E44AD", "#2ECC71"
+                    ],
+                    hoverOffset: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                animation: {
+                    animateRotate: true,
+                    animateScale: true
+                },
+                plugins: {
+                    legend: {
+                        position: 'bottom',  // ✅ Legend নিচে বসানো হয়েছে
+                        labels: { color: "#333", font: { size: 14, weight: 'bold' } }
+                    }
+                }
+            }
+        });
+
+    } else {
+        console.error("Data is not in expected format.");
+    }
+</script>
+
+<h2 class="page-title">💰 Expense List</h2>
+
+<div class="table-container">
+    
+    
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Amount</th>
+                    <th>Description</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for expense in page_obj %}
+                <tr>
+                    <td>{{ expense.amount }}</td>
+                    <td>{{ expense.description }}</td>
+                    <td>{{ expense.category }}</td>
+                    <td>{{ expense.date }}</td>
+                    <td >
+                        <a href="{% url 'edit_expense' expense.id %}" class="btn-edit">✏️ Edit</a>
+                        <a href="{% url 'delete_expense' expense.id %}" class="btn-delete">🗑 Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div class="pagination">
+            {% if page_obj.has_previous %}
+                
+                <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">‹ Previous</a>
+            {% endif %}
+        
+            {% for num in page_obj.paginator.page_range %}
+                {% if num == page_obj.number %}
+                    <span class="pagination-btn active">{{ num }}</span>
+                {% else %}
+                    <a href="?page={{ num }}" class="pagination-btn">{{ num }}</a>
+                {% endif %}
+            {% endfor %}
+        
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">Next ›</a>
+                
+            {% endif %}
+        </div>
+        <p class="pagination"><a href="{% url 'dashboard'%}" style="color: blue;">Back to Dashboard</a></p>
+
+</div>
+
+
+{% endblock %}

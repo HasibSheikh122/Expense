@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="delete-container">
+    <div class="delete-box">
+        <h2>Are you sure you want to delete "<span class="category-name">{{ category.name }}</span>"?</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="button-group">
+                <button type="submit" class="btn-delete1">Yes, Delete</button>
+                <a href="{% url 'category_list' %}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+   
+</style>
+
+{% endblock %}

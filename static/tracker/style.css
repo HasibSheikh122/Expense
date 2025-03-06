@@ -1,0 +1,894 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(to right, #e8ebeb, #ffffff);
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for larger screens */
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Optional: For smaller screens, you can use 2 columns */
+@media (max-width: 600px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for smaller screens */
+    }
+}
+
+.card {
+    background: #333;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.income { background: #28a745; font-size: 14px; color: rgb(241, 236, 236);}
+.expense { background: #dc3545; font-size: 14px; color: rgb(247, 241, 241);}
+.budget { background: #ffc107; color: rgb(8, 7, 7); }
+.reminders { background: #17a2b8; font-size: 14px; color: rgb(245, 238, 238);}
+.Recurring{
+    background-color: cornflowerblue;
+    font-size: 14px;
+}
+.category{
+    background-color: #6e11b9;
+    font-size: 14px;
+}
+
+h1, h2 {
+    font-weight: 700;
+}
+
+.category-list {
+    list-style: none;
+    padding: 0;
+}
+
+.category-list li {
+    background: #555;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 10px;
+}
+
+@media (max-width: 768px) {
+    h2{
+        font-size: 16px;
+    }
+}
+a{text-decoration: none;}
+
+
+
+/* Form Container Styling */
+.form-container {
+    max-width: 500px;
+    margin: auto;
+    padding: 40px;
+    background: #f8f8f8;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-bottom: 50px;
+    margin-top: 50px;
+}
+
+/* Title Styling */
+.form-container h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Form Fields Styling */
+.form-fields {
+    margin-bottom: 30px;
+}
+
+.form-fields p {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #444;
+}
+
+/* Input Fields Styling */
+input, textarea, select {
+    width: 100%;
+    padding: 12px !important;
+    margin-top: 5px !important;
+    font-size: 16px;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+    margin-bottom: 15px;
+    background-color: #fff;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #ff6f61;  /* Focus color */
+    box-shadow: 0 0 5px rgba(255, 111, 97, 0.5);
+    outline: none;
+}
+
+/* Button Styling */
+.btn-submit {
+    background: linear-gradient(145deg, #ff6f61, #ff3b30); /* Colorful gradient */
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding: 15px 30px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2), -3px -3px 10px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease-in-out;
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Hover effect: The button will pop up and change color */
+.btn-submit:hover {
+    background: linear-gradient(145deg, #ff3b30, #ff6f61);
+    transform: translateY(-6px); /* Lift effect */
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.3), -10px -10px 20px rgba(255, 255, 255, 0.4);
+}
+
+/* Active effect: The button will press down */
+.btn-submit:active {
+    transform: translateY(2px); /* Button presses down */
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2), -3px -3px 10px rgba(255, 255, 255, 0.5);
+}
+
+
+
+/* Wave Form */
+
+    .container {
+        
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 80vh;
+        width: 100%;
+        position: relative;
+    }
+
+    .form-container {
+        position: relative;
+        background: linear-gradient(145deg,rgb(250, 8, 8),rgb(19, 23, 245));
+        box-shadow: 10px 10px 20px #bebebe, -10px -10px 20px #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        overflow: hidden;
+        color: black;
+    }
+
+    .form-group label {
+        color: #333;
+        font-size: 16px;
+    }
+
+    select, input, textarea {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        box-shadow: inset 5px 5px 10px #d1d1d1, inset -5px -5px 10px #ffffff;
+        transition: all 0.3s ease-in-out;
+        font-size: 14px; /* Added for better readability */
+    }
+
+    select:focus, input:focus, textarea:focus {
+        outline: none;
+        box-shadow: inset 5px 5px 10px #c1c1c1, inset -5px -5px 10px #ffffff, 0px 0px 8px rgba(0, 123, 255, 0.5);
+    }
+
+    button:focus {
+        outline: none;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+    }
+
+    
+    .form-container form {
+        position: relative;
+        z-index: 1;
+        color: #000000;
+    }
+
+
+
+/* List */
+
+        .chart-container {
+            display: flex;
+            justify-content: center; /* কেন্দ্র করে দেখাবে */
+            align-items: center;
+            gap: 20px; /* দুইটার মাঝে গ্যাপ রাখবে */
+            flex-wrap: wrap; /* ছোট স্ক্রিনে নিচে চলে যাবে */
+        }
+    
+        canvas {
+            width: 400px !important; /* চার্টের সাইজ */
+            height: 400px !important;
+            background-color: azure;
+            border-radius: 10px; /* চার্টের কোণ গুলো গোলাকৃতির করবে */
+            padding: 10px;
+            
+            
+        }
+        /* General page styling */
+        .page-title {
+            text-align: center;
+            color: #4CAF50;
+            font-size: 40px;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', Times, serif;
+            
+        }
+        .pagination {
+            text-align: center;
+            color: #fbfdfb !important;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-family: 'Times New Roman', Times, serif;
+            
+            
+        }
+
+        .add {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .btn-add {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add:hover {
+            background-color: #45a049;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Table Container with Scroll */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;  /* Enable horizontal scroll */
+            margin-top: 20px;
+            background: linear-gradient(to right,rgb(1, 63, 63),rgb(75, 0, 0));
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;  /* Ensure the table has a minimum width */
+        }
+
+        .table th,
+        .table td {
+            padding: 15px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        .table th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .table tr:nth-child(even) {
+            background-color:rgb(181, 82, 238);
+        }
+
+        .table tr:hover {
+            background-color:rgb(183, 160, 245);
+        }
+
+        /* 3D Effect for table cells */
+        .table td, .table th {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .table tr:hover td,
+        .table tr:hover th {
+            transform: translateY(-5px);  /* Lift up on hover */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Button styles for edit and delete */
+        .btn-edit, .btn-delete {
+            color: white;
+            height: 5px;
+            width: 5px;
+            background-color: #007BFF;
+            padding: 8px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-edit:hover {
+            background-color: #0056b3;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-delete {
+            background-color: #f44336;
+        }
+
+        .btn-delete:hover {
+            background-color: #d32f2f;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 24px;
+            }
+
+            .btn-add {
+                padding: 8px 16px;
+                font-size: 14px;
+            }
+
+            .table th,
+            .table td {
+                padding: 10px;
+                font-size: 14px;
+            }
+
+            .table th,
+            .table td {
+                text-align: left; /* Align text to the left for smaller screens */
+            }
+
+            .table td:last-child {
+                text-align: center;
+            }
+
+            /* Adjust buttons for smaller screens */
+            .action-buttons {
+                display: flex;
+                gap: 5px;
+            }
+            .btn-edit{
+                background-color: #007BFF;
+                height: 18px;
+                width: 18px;
+            }
+            .btn-delete{
+                background-color: #d32f2f;
+                height: 18px;
+                width: 18px;
+            }
+            
+            .btn-edit, .btn-delete {
+                flex: 1;
+                text-align: center;
+                padding: 5px 10px;
+
+            }
+            
+        }
+
+        /* Responsive design for very small screens */
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 20px;
+            }
+
+            .btn-add {
+                font-size: 12px;
+            }
+
+            .recurring-expenses-table {
+                font-size: 12px;
+            }
+
+            .table th,
+            .table td {
+                padding: 8px;
+            }
+
+            .table th,
+            .table td {
+                text-align: left;
+            }
+
+            .action-buttons {
+                display: flex;
+                gap: 5px;
+            }
+            
+            .btn-edit, .btn-delete {
+                flex: 1;
+                text-align: center;
+                padding: 5px 10px;
+            }
+        }
+
+
+
+
+
+
+
+/* Category List Design */
+
+.container1 {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+    
+}
+
+/* Title */
+.title1 {
+    font-size: 24px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #333;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* 3D Table */
+.category-table1 {
+    width: 100%;
+    border-collapse: collapse;
+    background: linear-gradient(145deg, #e0e0e0, #ffffff);
+    color: #000000;
+    border-radius: 12px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2), -5px -5px 15px rgba(255, 255, 255, 0.7);
+    overflow: hidden;
+    text-align: left;
+    padding: 10px;
+    
+}
+
+/* Table Header */
+.category-table1 thead {
+    background: #4CAF50;
+    color: white;
+    text-transform: uppercase;
+}
+
+.category-table1 th, .category-table1 td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+/* Table Rows */
+.category-table1 tbody tr:hover {
+    background: rgba(0, 0, 0, 0.05);
+    transition: 0.3s;
+}
+
+/* No Category */
+.no-category1 {
+    color: red;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Action Buttons */
+.action-buttons1 {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Edit & Delete Buttons */
+.btn-edit1, .btn-delete1 {
+    font-size: 20px;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+/* Edit Button */
+.btn-edit1 {
+    color: green;
+}
+
+/* Delete Button */
+.btn-delete1 {
+    color: red;
+}
+
+.btn-edit1:hover, .btn-delete1:hover {
+    transform: scale(1.1);
+}
+
+/* Add Category Button */
+.add-category-btn1 {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: linear-gradient(145deg, #4CAF50, #388E3C);
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.add-category-btn1:hover {
+    transform: translateY(-3px);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.pagination-btn {
+    padding: 8px 12px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: #4CAF50;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: 0.2s;
+    border: 1px solid #388E3C;
+}
+
+.pagination-btn:hover {
+    background: #388E3C;
+    transform: scale(1.05);
+}
+
+.pagination-btn.active {
+    background: #ff9800;
+    color: #fff;
+    font-weight: bold;
+    border: 1px solid #e68900;
+}
+
+
+/* Delete */
+
+ /* Centering the delete confirmation */
+ .delete-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 60vh;
+    background: #f3f3f3;
+    padding: 20px;
+    color: red;
+    
+}
+
+/* 3D Box Style */
+.delete-box {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2), -5px -5px 15px rgba(255, 255, 255, 0.8);
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    transition: transform 0.3s ease-in-out;
+    border: 4px solid rgb(187, 9, 9);
+}
+
+/* Hover effect */
+.delete-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.3), -10px -10px 20px rgba(255, 255, 255, 0.9);
+}
+
+/* Category Name Highlight */
+.category-name {
+    color: red;
+    font-weight: bold;
+}
+
+/* Button Container */
+.button-group {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* Delete Button */
+.btn-delete1 {
+    background: linear-gradient(145deg, #ff416c, #ff4b2b);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2), -3px -3px 8px rgba(255, 255, 255, 0.8);
+}
+
+.btn-delete1:hover {
+    background: linear-gradient(145deg, #ff4b2b, #ff416c);
+    transform: scale(1.05);
+}
+
+/* Cancel Button */
+.btn-cancel {
+    background: #ddd;
+    color: black;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: 0.3s;
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2), -3px -3px 8px rgba(255, 255, 255, 0.8);
+}
+
+.btn-cancel:hover {
+    background: #bbb;
+    transform: scale(1.05);
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .delete-box {
+        width: 90%;
+    }
+    .button-group {
+        flex-direction: column;
+    }
+}
+
+
+
+/* Home Design */
+/* Insights Section */
+.insights-box {
+    background: linear-gradient(135deg, rgb(253, 2, 23), #ffc3a0);
+    border-radius: 15px;
+    padding: 20px;
+    color: #fff;
+    width: 90%;
+    margin: auto;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    font-family: Arial, sans-serif;
+}
+
+.insights-box h2 {
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+
+.insights-box p {
+    font-size: 1.2em;
+    margin: 8px 0;
+}
+
+.insights-box strong {
+    font-weight: bold;
+    color: #ffeb3b;
+}
+
+.insights-box em {
+    font-style: italic;
+    color: #ffe0b2;
+}
+
+/* AI Advice Button */
+.ai-advice {
+    display: inline-block;
+    background: rgb(87, 25, 230);
+    color: white;
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 1.2em;
+    position: relative;
+    overflow: hidden;
+}
+
+.ai-advice:hover {
+    background: rgb(150, 2, 236);
+}
+
+.ai-advice .wave {
+    position: absolute;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: #007bff;
+    color: white;
+    padding: 35px 10px 35px 10px;
+    font-size: 16px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+}
+
+/* Top Spending Categories */
+.category-list {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+.category-list li {
+    background: rgb(38, 0, 255);
+    color: white;
+    padding: 10px;
+    margin: 8px auto;
+    width: 80%;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+@media (max-width: 767px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for mobile screens */
+    }
+    .card {
+        background: #007bff;
+        color: white;
+        padding: 15px 10px 15px 10px;
+        font-size: 10px;
+        text-align: center;
+        border-radius: 8px;
+        box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+        transition: 0.3s;
+        position: relative;
+        overflow: hidden;
+    }
+}
+
+/* Category List */
+.category-item {
+    position: relative;
+    background: rgb(174, 0, 255);
+    color: white;
+    padding: 10px;
+    margin: 8px auto;
+    width: 80%;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    overflow: hidden;
+}
+
+/* Wave Animation */
+@keyframes wave-animation {
+    0% {
+        transform: translateX(-50%) translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateX(0%) translateY(-20px) rotate(10deg);
+    }
+
+    100% {
+        transform: translateX(50%) translateY(0) rotate(0deg);
+    }
+}
+
+.wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: wave-animation 10s linear infinite;
+}
+
+.wave-1 {
+    animation-duration: 4s;
+    opacity: 0.7;
+}
+
+.wave-2 {
+    animation-duration: 6s;
+    opacity: 0.5;
+}
+
+.wave-3 {
+    animation-duration: 8s;
+    opacity: 0.3;
+}
+
+.card-1 {
+    background: #007bff; /* Blue */
+}
+
+.card-2 {
+    background: #28a745; /* Green */
+}
+
+.card-3 {
+    background: #dc3545; /* Red */
+}
+
+.card-4 {
+    background: #ffc107; /* Yellow */
+}
+
+.card-5 {
+    background: #6f42c1; /* Purple */
+}
+
+.card-6 {
+    background: #17a2b8; /* Teal */
+}
+
+
+
+
+
+
+
+ 
+
+
+
+

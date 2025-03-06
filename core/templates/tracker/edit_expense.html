@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+
+<div class="form-container">
+    <h2 class="form-title" style="color: aliceblue;">খরচ/আয় সম্পাদনা করুন</h2>
+    <form method="POST" enctype="multipart/form-data" class="styled-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-submit">আপডেট করুন</button>
+    </form>
+</div>
+
+<!-- CSS for 3D Styled Form -->
+
+
+{% endblock %}

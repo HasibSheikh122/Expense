@@ -1,0 +1,134 @@
+<!-- footer.html -->
+{% load static %}
+
+<style>
+    /* 🌟 Complex Footer Styling */
+    .footer {
+        background-color: #222;
+        color: white;
+        padding: 40px 20px;
+        text-align: left;
+    }
+
+    .footer-container {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    .footer-section {
+        width: 22%;
+        margin-bottom: 30px;
+    }
+
+    .footer-section h3 {
+        font-size: 20px;
+        margin-bottom: 10px;
+        color: #ff7e5f;
+    }
+
+    .footer-section p, .footer-section ul {
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .footer-section ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .footer-section ul li {
+        margin: 5px 0;
+    }
+
+    .footer-section ul li a {
+        color: #ddd;
+        text-decoration: none;
+    }
+
+    .footer-section ul li a:hover {
+        color: #ff7e5f;
+    }
+
+    .social-media a {
+        margin: 0 10px;
+        color: #ddd;
+        text-decoration: none;
+    }
+
+    .social-media a:hover {
+        color: #ff7e5f;
+    }
+
+    .footer-bottom {
+        background-color: #111;
+        text-align: center;
+        padding: 15px 0;
+        margin-top: 40px;
+    }
+
+    .footer-bottom p {
+        font-size: 14px;
+        color: #bbb;
+    }
+
+    @media (max-width: 768px) {
+        .footer-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-section {
+            width: 100%;
+            text-align: center;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+    }
+</style>
+
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <img src="{% static 'img/logoex.png'%}" alt="">
+            <h3>About Us</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque vel turpis ac eros aliquet lacinia.</p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">🏠 Home</a></li>
+                <li><a href="#">📊 Dashboard</a></li>
+                <li><a href="#">💰 Add Expense</a></li>
+                <li><a href="#">🚪 Logout</a></li>
+            </ul>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>Email: contact@company.com</p>
+            <p>Phone: +123 456 7890</p>
+            <p>Address: 123 Main St, City, Country</p>
+        </div>
+        <div class="footer-section">
+            <h3>Follow Us</h3>
+            <div class="social-media">
+                <!-- Social Media with Font Awesome Icons -->
+                <div class="social-media">
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#" class="social-icon"><i class="fab fa-twitter"></i> Twitter</a>
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#" class="social-icon"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2025 Your Company Name. All rights reserved.</p>
+    </div>
+</footer>
+<!-- Font Awesome CDN for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+

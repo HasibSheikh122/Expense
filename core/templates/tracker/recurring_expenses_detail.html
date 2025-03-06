@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="add">
+        <a href="{% url 'add_recurring_expense'%}" class="btn-add">Add Recurring Expense</a>
+    </div>
+
+    <div class="chart">
+        
+        <div class="chart-container">
+            
+            <canvas id="expenseChart"></canvas>
+            <canvas id="expensePieChart"></canvas>
+        </div>
+        
+
+        
+
+        
+        
+       
+
+        <script>
+            const recurringTypes = {{ recurring_types|safe }};
+            const amounts = {{ amounts|safe }};
+        
+            console.log("Recurring Types:", recurringTypes);
+            console.log("Amounts:", amounts);
+        
+            if (Array.isArray(recurringTypes) && Array.isArray(amounts)) {
+                const ctxBar = document.getElementById('expenseChart').getContext('2d');
+                const ctxPie = document.getElementById('expensePieChart').getContext('2d');
+        
+                // Bar Chart Configuration
+                new Chart(ctxBar, {
+                    type: 'bar',
+                    data: {
+                        labels: recurringTypes,
+                        datasets: [{
+                            label: "Amount",
+                            data: amounts,
+                            borderColor: "rgba(75, 192, 192, 1)",
+                            backgroundColor: "rgba(75, 192, 192, 0.6)",
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        animation: {
+                            duration: 1500,
+                            easing: 'easeInOutBounce'
+                        },
+                        scales: {
+                            x: {
+                                title: { display: true, text: 'Recurring Type' }
+                            },
+                            y: {
+                                title: { display: true, text: 'Amount' }
+                            }
+                        }
+                    }
+                });
+        
+                // Pie Chart Configuration
+                new Chart(ctxPie, {
+                    type: 'pie',
+                    data: {
+                        labels: recurringTypes,
+                        datasets: [{
+                            data: amounts,
+                            backgroundColor: [
+                                "#FF6384", "#36A2EB", "#FFCE56", "#4CAF50", "#9966FF"
+                            ],
+                            hoverOffset: 10
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        animation: {
+                            animateRotate: true,
+                            animateScale: true
+                        }
+                    }
+                });
+        
+            } else {
+                console.error("Data is not in expected format.");
+            }
+        </script>
+        
+    </div>
+    
+    <h2 class="page-title">Recurring Expenses Details</h2>
+    
+    {% if page_obj %}
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Amount</th>
+                        <th>Recurring Type</th>
+                        <th>Description</th>
+                        <th>Start Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for expense in page_obj %}
+                        <tr>
+                            <td>
+                                {% if expense.category %}
+                                    {{ expense.category.name }}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                            <td>{{ expense.amount }}</td>
+                            <td>{{ expense.get_recurring_type_display }}</td>
+                            <td>
+                                {% if expense.description %}
+                                    {{ expense.description }}
+                                {% else %}
+                                    N/A
+                                {% endif %}
+                            </td>
+                            <td>{{ expense.start_date }}</td>
+                            <td class="action-buttons">
+                                <a href="{% url 'edit_recurring_expense' expense.id %}" class="btn-edit"> <i class="fas fa-edit"></i></a> |
+                                <a href="{% url 'delete_recurring_expense' expense.id %}" class="btn-delete"> <i class="fas fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <div class="pagination">
+                {% if page_obj.has_previous %}
+                    
+                    <a href="?page={{ page_obj.previous_page_number }}" class="pagination-btn">‹ Previous</a>
+                {% endif %}
+            
+                {% for num in page_obj.paginator.page_range %}
+                    {% if num == page_obj.number %}
+                        <span class="pagination-btn active">{{ num }}</span>
+                    {% else %}
+                        <a href="?page={{ num }}" class="pagination-btn">{{ num }}</a>
+                    {% endif %}
+                {% endfor %}
+            
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}" class="pagination-btn">Next ›</a>
+                    
+                {% endif %}
+            </div>
+            <p class="pagination"><a href="{% url 'dashboard'%}" style="color: blue;">Back to Dashboard</a></p>
+        </div>
+    {% else %}
+        <p>No recurring expenses found.</p>
+    {% endif %}
+    
+    
+    
+{% endblock %}

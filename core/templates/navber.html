@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Navbar</title>
+
+    <style>
+        /* 🌟 3D Neumorphic Navbar */
+        .navbar {
+            background: linear-gradient(145deg, #e3e3e3, #ffffff);
+            box-shadow: 8px 8px 16px #bebebe, -8px -8px 16px #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+        }
+
+    
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin: 0 15px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-size: 18px;
+            padding: 10px 20px;
+            border-radius: 12px;
+            transition: all 0.3s;
+           
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            color: white;
+            box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, #ff4b2b, #ff416c);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 12px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-logout:hover {
+            transform: scale(1.05);
+            box-shadow: 0px 5px 15px rgba(255, 65, 108, 0.5);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle div {
+            width: 30px;
+            height: 4px;
+            background: #555;
+            margin: 5px 0;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                margin-top: 10px;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 87px;
+                left: 0;
+                width: 100%;
+                background: #e3e3e3;
+                text-align: center;
+                padding: 15px 0;
+                transform: translateY(-20px);
+                transition: opacity 0.3s ease, transform 0.3s ease;
+                z-index: 9999;
+                
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin-top: 20px;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a class="logo-text" href="#">
+            <img style="height: 70px; width: 70px; margin-left: 30px;" src="{% static 'img/logoex.png'%}" alt="imge">
+        </a>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            
+            <li style="margin-top: 7px;"><a href="{% url 'dashboard'%}">📊 Dashboard</a></li>
+            <li style="margin-top: 7px;"><a href="{% url 'add_expense'%}">💰 Add Expense</a></li>
+            <li style="margin-top: 7px;"><a href="{% url 'add_category'%}">📑 Add Category</a></li>
+            <ul>
+                {% if user.is_authenticated %}
+                    <li>
+                        <form action="{% url 'logout' %}" method="post" >
+                            {% csrf_token %}
+                            <button type="submit" class="btn-logout" style="font-size: 16px;">🚪 Logout</button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a class="btn-logout" href="{% url 'login'%}">🚪 Login</a></li>
+                {% endif %}
+            </ul>
+            
+        </ul>
+    </nav>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+    </script>
+</body>
+</html>

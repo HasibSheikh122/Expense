@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container1">
+    <a href="{% url 'add_category' %}" class="add-category-btn1">➕ Add New Category</a>
+    
+    
+    <h2 class="title1" style="color:rgb(9, 4, 248);">📂 Category List</h2>
+    <table class="category-table1">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Category Name</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ category.name }}</td>
+                    <td class="action-buttons1">
+                        <a href="{% url 'edit_category' category.id %}" class="btn-edit1">
+                            ✏️
+                        </a>
+                        <a href="{% url 'delete_category' category.id %}" class="btn-delete1">
+                            🗑️
+                        </a>
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3" class="no-category1">No categories found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+       
+        
+    </table>
+    <div class="pagination">
+        {% if categories.has_previous %}
+            <a href="?page=1" class="pagination-btn">« First</a>
+            <a href="?page={{ categories.previous_page_number }}" class="pagination-btn">‹ Previous</a>
+        {% endif %}
+    
+        {% for num in categories.paginator.page_range %}
+            {% if num == categories.number %}
+                <span class="pagination-btn active">{{ num }}</span>
+            {% else %}
+                <a href="?page={{ num }}" class="pagination-btn">{{ num }}</a>
+            {% endif %}
+        {% endfor %}
+    
+        {% if categories.has_next %}
+            <a href="?page={{ categories.next_page_number }}" class="pagination-btn">Next ›</a>
+            <a href="?page={{ categories.paginator.num_pages }}" class="pagination-btn">Last »</a>
+        {% endif %}
+    </div>
+    
+    
+    <p><a href="{% url 'dashboard'%}" style="color: blue;">Back to Dashboard</a></p>
+</div>
+
+
+
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="delete-container">
+    <div class="delete-box">
+        <h2>আপনি কি নিশ্চিতভাবে এই **পুনরাবৃত্ত খরচ** মুছে ফেলতে চান?</h2>
+        
+        <p><strong>বিভাগ:</strong> 
+            {% if expense.category %}
+                {{ expense.category.name }}
+            {% else %}
+                N/A
+            {% endif %}
+        </p>
+
+        <p><strong>পরিমাণ:</strong> {{ expense.amount }} {{ expense.currency }}</p>
+
+        <p><strong>পুনরাবৃত্তির ধরন:</strong> {{ expense.get_recurring_type_display }}</p>
+
+        <p><strong>বিবরণ:</strong> 
+            {% if expense.description %}
+                {{ expense.description }}
+            {% else %}
+                N/A
+            {% endif %}
+        </p>
+
+        <p><strong>শুরুর তারিখ:</strong> {{ expense.start_date }}</p>
+        
+        <form method="post">
+            {% csrf_token %}
+            <div class="button-group">
+                <button type="submit" class="btn-delete1">Yes, Delete</button>
+                <a href="{% url 'recurring' %}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+{% endblock %}

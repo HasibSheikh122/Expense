@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container">
+    <h2>✏️ রিমাইন্ডার আপডেট করুন</h2>
+
+    <form method="post" class="form-style">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Update Reminder</button>
+    </form>
+</div>
+
+<style>
+/* Form Container */
+.form-container {
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+    background: linear-gradient(145deg, #e6e6e6, #ffffff);
+    border-radius: 15px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3), -5px -5px 15px rgba(255, 255, 255, 0.7);
+    text-align: center;
+    color: #000000;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+/* Form Title */
+.form-container h2 {
+    font-size: 22px;
+    color: #333;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    margin-bottom: 15px;
+}
+
+/* Form Styling */
+.form-style {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Input Fields */
+.form-style input,
+.form-style textarea,
+.form-style select {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.1), inset -3px -3px 8px rgba(255, 255, 255, 0.7);
+    transition: 0.3s;
+}
+
+.form-style input:focus,
+.form-style textarea:focus,
+.form-style select:focus {
+    box-shadow: inset 3px 3px 12px rgba(0, 0, 0, 0.2), inset -3px -3px 12px rgba(255, 255, 255, 0.9);
+    outline: none;
+}
+
+/* Submit Button */
+.form-style button {
+    padding: 10px 15px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(145deg, #4CAF50, #388E3C);
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.form-style button:hover {
+    transform: translateY(-3px);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .form-container {
+        width: 90%;
+        padding: 15px;
+    }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="confirm-container">
+    <h2>⚠️ আপনি কি নিশ্চিত?</h2>
+    <p>আপনি কি এই রিমাইন্ডার ডিলিট করতে চান?</p>
+
+    <form method="post" class="form-style">
+        {% csrf_token %}
+        <button type="submit" class="delete-btn">Yes, Delete</button>
+        <a href="{% url 'reminder_list' %}" class="cancel-btn">Cancel</a>
+    </form>
+</div>
+
+<style>
+/* Container Styling */
+.confirm-container {
+    
+    max-width: 400px;
+    margin: auto;
+    padding: 20px;
+    background: linear-gradient(145deg, #f8d7da, #ffffff);
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3), -5px -5px 15px rgba(255, 255, 255, 0.7);
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+/* Title */
+.confirm-container h2 {
+    font-size: 22px;
+    color: #d32f2f;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    margin-bottom: 10px;
+}
+
+/* Text */
+.confirm-container p {
+    font-size: 16px;
+    color: #333;
+}
+
+/* Button Container */
+.form-style {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Delete Button */
+.delete-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(145deg, #d32f2f, #b71c1c);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.delete-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Cancel Button */
+.cancel-btn {
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(145deg, #388E3C, #2E7D32);
+    text-decoration: none;
+    border-radius: 8px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+.cancel-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .confirm-container {
+        width: 90%;
+        padding: 15px;
+    }
+
+    .form-style {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
+{% endblock %}

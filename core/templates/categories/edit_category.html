@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="form-container" style="color: black;">
+    <h2 style="color: white;">Edit Category</h2>
+    <form method="post" class="form-box" >
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn-submit">Save Changes</button>
+        <p><a style="color: aliceblue;" href="{% url 'category_list'%}">Back to List</a></p>
+    </form>
+    <div class="wave"></div>
+<div class="wave1"></div>
+<div class="wave1"></div>
+</div>
+
+
+
+{% endblock %}

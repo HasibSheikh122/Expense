@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="delete-container">
+    <div class="delete-box">
+<h2>⚠️ বাজেট মুছতে চান?</h2>
+
+<p>আপনি কি নিশ্চিত যে এই বাজেট মুছতে চান?</p>
+<p>ক্যাটাগরি: {{ budget.category.name }}</p>
+<p>পরিমাণ: {{ budget.amount }} ৳</p>
+<p>মাস: {{ budget.month }}</p>
+
+<form method="post" class="button-group">
+    {% csrf_token %}
+    <div class="button-group">
+    <button class="btn-delete1" type="submit">🗑️ হ্যাঁ, মুছে ফেলুন</button>
+    <a class="btn-cancel" href="{% url 'budget_list' %}">❌ বাতিল করুন</a>
+</div>
+</form>
+
+
+</div>
+</div>
+{% endblock %}
